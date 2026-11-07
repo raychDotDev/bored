@@ -67,12 +67,13 @@ void WorldHandleEntityVSEntityCollision(World *self, Entity *entity,
     const f32 angleO =
         Vector2Angle(perpNormalO, Vector2Normalize(other->velocity));
 
-    const f32 velModE = Vector2Length(entity->velocity);
-    const f32 velModO = Vector2Length(other->velocity);
+    const f32 eps = 0.01f;
+    f32 velModE = Vector2Length(entity->velocity);
+    velModE = fabsf(velModE) > eps ? velModE : 0.f;
+    f32 velModO = Vector2Length(other->velocity);
+    velModO = fabsf(velModO) > eps ? velModO : 0.f;
 
-    // f32 weightModifierE = (other->weight / entity->weight);
-    // f32 weightModifierO = (entity->weight / other->weight);
-
+	//TODO: REWRITE ALL THIS SHIT ONCE AGAIN
     if (Vector2DotProduct(Vector2Normalize(entity->velocity), normalE) > 0 ||
         velModO == 0) {
         entity->velocity = Vector2Scale(perpNormalE, cosf(angleE) * velModE);
