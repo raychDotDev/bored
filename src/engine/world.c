@@ -74,18 +74,18 @@ void WorldHandleEntityVSEntityCollision(World *self, Entity *entity,
     velModO = fabsf(velModO) > eps ? velModO : 0.f;
 
 	//TODO: REWRITE ALL THIS SHIT ONCE AGAIN
-    if (Vector2DotProduct(Vector2Normalize(entity->velocity), normalE) > 0 ||
-        velModO == 0) {
-        entity->velocity = Vector2Scale(perpNormalE, cosf(angleE) * velModE);
-    } else {
-        entity->velocity = Vector2Scale(normalO, velModE);
-    }
-    if (Vector2DotProduct(Vector2Normalize(other->velocity), normalO) > 0 ||
-        velModE == 0) {
-        other->velocity = Vector2Scale(perpNormalO, cosf(angleO) * velModO);
-    } else {
-        other->velocity = Vector2Scale(normalE, velModO);
-    }
+    // if (Vector2DotProduct(Vector2Normalize(entity->velocity), normalE) > 0 ||
+    //     velModO == 0) {
+    //     entity->velocity = Vector2Scale(perpNormalE, cosf(angleE) * velModE);
+    // } else {
+    //     entity->velocity = Vector2Scale(normalO, velModE);
+    // }
+    // if (Vector2DotProduct(Vector2Normalize(other->velocity), normalO) > 0 ||
+    //     velModE == 0) {
+    //     other->velocity = Vector2Scale(perpNormalO, cosf(angleO) * velModO);
+    // } else {
+    //     other->velocity = Vector2Scale(normalE, velModO);
+    // }
 }
 
 void WorldUpdate(World *self, f32 dt) {

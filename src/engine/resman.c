@@ -68,7 +68,8 @@ void _rmLoad() {
             HTSet(langMap, name, table);
         }
     }
-    if (!ResManGetResource("entity_default", RES_TEXTURE, nullptr)) {
+    const char *defaultCircleTexture = "kruglik";
+    if (!ResManGetResource(defaultCircleTexture, RES_TEXTURE, nullptr)) {
         Image *entity_default = MemAlloc(sizeof(Image));
         *entity_default = GenImageColor(512, 512, BLANK);
         ImageDrawCircle(entity_default, entity_default->width / 2,
@@ -76,9 +77,8 @@ void _rmLoad() {
                         WHITE);
         Texture *ed = MemAlloc(sizeof(Texture));
         *ed = LoadTextureFromImage(*entity_default);
-        HTSet(imageMap, "entity_default", entity_default);
-        HTSet(textureMap, "entity_default", ed);
-		printf("AllSET!!!!\n");
+        HTSet(imageMap, defaultCircleTexture, entity_default);
+        HTSet(textureMap, defaultCircleTexture, ed);
     }
     TraceLog(LOG_INFO, "RESMAN: Loaded %d images", imageMap->count);
     TraceLog(LOG_INFO, "RESMAN: Loaded %d textures", textureMap->count);

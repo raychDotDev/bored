@@ -52,7 +52,7 @@ void EntityDraw(Entity *self, World *ctx) {
         self->on_draw(self, ctx);
     } else {
         Texture tex;
-        ResManGetResource("entity_default", RES_TEXTURE, &tex);
+        ResManGetResource("kruglik", RES_TEXTURE, &tex);
         Rectangle src = {0, 0, tex.width, tex.height};
         Rectangle dst = {self->position.x - self->radius, self->position.y - self->radius,
                          self->radius * 2, self->radius * 2};

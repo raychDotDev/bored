@@ -1,5 +1,3 @@
-#include <stdio.h>
-#include <stdlib.h>
 #define HASHTABLE_IMPL
 #include "engine/app.h"
 #include "game/states/mmst.h"

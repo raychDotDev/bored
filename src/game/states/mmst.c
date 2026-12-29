@@ -1,43 +1,37 @@
 #include "game/states/mmst.h"
 #include "engine/app.h"
 #include "engine/appstate.h"
-#include "engine/entity.h"
-#include "engine/world.h"
-#include "game/worldrenderer.h"
+#include "engine/inputcontroller.h"
 #include "types.h"
 #include <raylib.h>
 #include <raymath.h>
 
 typedef struct _mmst {
     AppState base;
-    Entity *player;
-    World *world;
-    WorldRenderer renderer;
+	bool u, d, p, r;
 } MainMenuState;
 
 void _msc_load(AppState *s) {
     MainMenuState *self = (MainMenuState *)s;
-    self->world = WorldCreate((Vector2){40, 22});
-    self->world->gravity = (Vector2){0.f, 90.f};
-    self->renderer = WorldRendererCreate(
-        (Vector2){self->world->size.x / 2, self->world->size.y / 2});
-    self->renderer.step = 0.01f;
+	InputControllerBind("test", KEY_SPACE);
 }
 
 void _msc_unload(AppState *s) {
     MainMenuState *self = (MainMenuState *)s;
-    WorldDestroy(self->world);
+	InputControllerReset("test");
 }
 
 void _msc_draw(AppState *s) {
     MainMenuState *self = (MainMenuState *)s;
-    WorldRendererRender(&self->renderer, self->world);
-    DrawFPS(10, 10);
+	DrawText(TextFormat("U: %d\nD: %d\nP: %d\nR: %d", self->u, self->d, self->p, self->r), 10, 10, 20, WHITE);
 }
+
 void _msc_update(AppState *s, f32 dt) {
     MainMenuState *self = (MainMenuState *)s;
-    WorldUpdate(self->world, dt);
-    WorldRendererUpdate(&self->renderer, self->world, dt);
+	self->u = InputControllerUp("test");
+	self->d = InputControllerDown("test");
+	self->p = InputControllerPressed("test");
+	self->r = InputControllerReleased("test");
 }
 
 AppState *MainMenuState_New(bool started) {

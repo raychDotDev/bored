@@ -1,5 +1,6 @@
 #include "app.h"
 #include "appstate.h"
+#include "engine/inputcontroller.h"
 #include "resman.h"
 #include "types.h"
 #include <raylib.h>
@@ -62,6 +63,7 @@ void AppInit() {
     __AppInstance.windowPrevWidth = INIT_WINDOW_SIZE.x;
     __AppInstance.windowPrevHeight = INIT_WINDOW_SIZE.y;
     AppReloadCanvas();
+	InputControllerCreate();
 }
 
 void AppDispose();
@@ -98,7 +100,9 @@ void AppDraw() {
                    Vector2Zero(), 0.f, WHITE);
     EndDrawing();
 }
-void AppUpdate() { AppStateUpdate(__AppInstance.screen, GetFrameTime()); }
+void AppUpdate() { 
+	AppStateUpdate(__AppInstance.screen, GetFrameTime()); 
+}
 void AppSetState(AppState *state) {
     AppStateUnload(__AppInstance.screen);
     if (__AppInstance.screen)
@@ -120,6 +124,7 @@ void AppStop();
 
 void AppDispose() {
     AppSetState(nullptr);
+	InputControllerDispose();
     ResManDispose();
     UnloadRenderTexture(__AppInstance.canvas);
     CloseWindow();

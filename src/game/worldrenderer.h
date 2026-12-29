@@ -2,6 +2,7 @@
 
 #include "engine/world.h"
 #include <raylib.h>
+
 typedef struct WorldRenderer WorldRenderer;
 typedef struct WorldRenderer {
     Camera2D camera;

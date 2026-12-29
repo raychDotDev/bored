@@ -1,6 +1,6 @@
 #pragma once
 typedef struct _st AppState;
-#define GAME_VERSION "0.9b"
+#define GAME_VERSION "0.1a"
 void AppInit();
 void AppRun();
 void AppSetState(AppState *screen);
