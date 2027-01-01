@@ -4,7 +4,8 @@
 #include <raylib.h>
 
 typedef struct Player {
-	LivingEntity base;
+	Entity base;
+	bool wasHit;
 } Player;
 
 Entity* PlayerCreate(Vector2 position);

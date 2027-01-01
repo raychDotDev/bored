@@ -5,7 +5,9 @@
 void InputControllerCreate();
 void InputControllerDispose();
 
-void InputControllerBind(const char *key, KeyboardKey value);
+KeyboardKey InputControllerGet(const char *key);
+char* InputControllerGetAlias(const char *key);
+void InputControllerBind(const char *key, KeyboardKey value, const char* alias);
 void InputControllerReset(const char *key);
 
 bool InputControllerPressed(const char *key);

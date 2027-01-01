@@ -6,28 +6,30 @@
 #include <raymath.h>
 
 void WorldHandleEntityVSEdgesCollision(World *self, Entity *entity, f32 dt) {
+    bool colresb = entity->collisionResolveType == COLRES_BOUNCE;
+    float colresbfactor = 0.7f;
     entity->position =
         Vector2Add(entity->position, Vector2Scale(entity->velocity, dt));
     entity->position =
         Vector2Clamp(entity->position, Vector2Zero(), self->size);
     if (entity->position.x <= entity->radius) {
         entity->collisionNormal.x = 1;
-        entity->velocity.x = 0;
+        entity->velocity.x = colresb ? -entity->velocity.x * colresbfactor : 0;
         entity->position.x = entity->radius;
     }
     if (entity->position.x >= self->size.x - entity->radius) {
         entity->collisionNormal.x = -1;
-        entity->velocity.x = 0;
+        entity->velocity.x = colresb ? -entity->velocity.x * colresbfactor : 0;
         entity->position.x = self->size.x - entity->radius;
     }
     if (entity->position.y <= entity->radius) {
         entity->collisionNormal.x = 1;
-        entity->velocity.y = 0;
+        entity->velocity.y = colresb ? -entity->velocity.y * colresbfactor : 0;
         entity->position.y = entity->radius;
     }
     if (entity->position.y >= self->size.y - entity->radius) {
         entity->collisionNormal.y = -1;
-        entity->velocity.y = 0;
+        entity->velocity.y = colresb ? -entity->velocity.y * colresbfactor : 0;
         entity->position.y = self->size.y - entity->radius;
     }
 }
@@ -49,11 +51,6 @@ void WorldHandleEntityVSEntityCollision(World *self, Entity *entity,
     EntityCollide(entity, other, normalE);
     EntityCollide(other, entity, normalO);
 
-    if (entity->collisionResolveType == COLRES_NONE ||
-        other->collisionResolveType == COLRES_NONE) {
-        return;
-    }
-
     const f32 pushValue = overlap / 2;
     entity->position =
         Vector2Subtract(entity->position, Vector2Scale(normalE, pushValue));
@@ -73,7 +70,9 @@ void WorldHandleEntityVSEntityCollision(World *self, Entity *entity,
     f32 velModO = Vector2Length(other->velocity);
     velModO = fabsf(velModO) > eps ? velModO : 0.f;
 
-	//TODO: REWRITE ALL THIS SHIT ONCE AGAIN
+    entity->velocity = Vector2Scale(normalE, velModE);
+    entity->velocity = Vector2Scale(normalO, velModO);
+    // TODO: REWRITE ALL THIS SHIT ONCE AGAIN
     // if (Vector2DotProduct(Vector2Normalize(entity->velocity), normalE) > 0 ||
     //     velModO == 0) {
     //     entity->velocity = Vector2Scale(perpNormalE, cosf(angleE) * velModE);

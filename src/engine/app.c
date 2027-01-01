@@ -55,6 +55,7 @@ void AppInit() {
     // SetConfigFlags(FLAG_VSYNC_HINT);
     InitWindow(INIT_WINDOW_SIZE.x, INIT_WINDOW_SIZE.y, "Game");
 	// SetTargetFPS(60);
+	SetExitKey(KEY_NULL);
     ResManInit();
     AppSetLocale("en");
     SetWindowTitle(TextFormat(
@@ -120,7 +121,9 @@ void AppRun() {
     }
     AppDispose();
 }
-void AppStop();
+void AppStop() {
+	__AppInstance.running = false;
+}
 
 void AppDispose() {
     AppSetState(nullptr);

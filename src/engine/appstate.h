@@ -1,11 +1,9 @@
 #pragma once
 
-#include "engine/gui.h"
 #include "types.h"
 
 typedef struct _st AppState;
 typedef struct _st {
-    GuiContainer *container;
     void (*on_load)(AppState *self);
     void (*on_unload)(AppState *self);
     void (*on_draw)(AppState *self);

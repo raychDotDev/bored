@@ -7,8 +7,8 @@ typedef struct World World;
 typedef struct Entity Entity;
 
 typedef enum {
-    COLRES_NONE = 0,
-    COLRES_DYNAMIC = 1,
+    COLRES_DISPLACE = 0,
+    COLRES_BOUNCE = 1,
 } EntityCollisionResolveType;
 
 typedef struct Entity {

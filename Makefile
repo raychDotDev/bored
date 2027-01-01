@@ -51,6 +51,7 @@ $(BIN_DIR)$(TARGET): $(OBJECTS) | $(BIN_DIR)
 
 $(BIN_DIR):
 	mkdir -p $@
+	cp -r $(ASSET_DIR) $@$(ASSET_DIR)
 
 $(OBJ_DIR)%.o: $(SRC_DIR)%.c | $(OBJ_DIR)
 	mkdir -p $(dir $@)

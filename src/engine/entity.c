@@ -14,6 +14,7 @@ Entity EntityEmpty(Vector2 pos, f32 rad) {
     self.on_update = nullptr;
     self.on_draw = nullptr;
     self.collisionNormal = Vector2Zero();
+	self.tint = BLACK;
     return self;
 }
 

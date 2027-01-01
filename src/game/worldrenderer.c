@@ -35,7 +35,7 @@ void WorldRendererUpdate(WorldRenderer *self, World *ctx, f32 dt) {
 void WorldRendererRender(WorldRenderer *self, World *ctx) {
     if (!self || !ctx)
         return;
-    Color a = BLACK, b = {255, 243, 243, 255};
+    Color a = {205, 193, 193, 255}, b = {255, 243, 243, 255};
     Color x = ColorLerp(b, BLACK, 0.3f);
     BeginMode2D(self->camera);
     ClearBackground(a);

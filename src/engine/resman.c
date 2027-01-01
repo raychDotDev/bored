@@ -14,6 +14,10 @@ HashTable *langMap;
 void _rmLoad() {
     const char *cwd = GetWorkingDirectory();
     cwd = TextFormat("%s/assets", cwd);
+    if (!DirectoryExists(cwd)) {
+        TraceLog(LOG_WARNING, "RESMAN: NO ASSET DIRECTORY, CREATING");
+		MakeDirectory(cwd);
+    }
     FilePathList list = LoadDirectoryFilesEx(cwd, nullptr, true);
     for (i32 i = 0; i < list.count; i++) {
         const char *path = list.paths[i];

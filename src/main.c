@@ -1,4 +1,7 @@
+#include "game/states/gst.h"
 #define HASHTABLE_IMPL
+#define RAYGUI_IMPLEMENTATION
+#include "raygui.h"
 #include "engine/app.h"
 #include "game/states/mmst.h"
 #include "types.h"
@@ -6,7 +9,7 @@
 
 i32 main(void) {
     AppInit();
-    AppSetState(MainMenuState_New(false));
+    AppSetState(GameScreenState_New());
     AppRun();
     return 0;
 }
