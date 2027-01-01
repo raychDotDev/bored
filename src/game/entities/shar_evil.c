@@ -1,4 +1,5 @@
 #include "shar_evil.h"
+#include "engine/app.h"
 #include "engine/entity.h"
 #include "engine/world.h"
 #include <raylib.h>
