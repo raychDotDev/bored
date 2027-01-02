@@ -12,6 +12,7 @@ void WorldHandleEntityVSEdgesCollision(World *self, Entity *entity, f32 dt) {
         Vector2Add(entity->position, Vector2Scale(entity->velocity, dt));
     entity->position =
         Vector2Clamp(entity->position, Vector2Zero(), self->size);
+	entity->collisionNormal = Vector2Zero();
     if (entity->position.x <= entity->radius) {
         entity->collisionNormal.x = 1;
         entity->velocity.x = colresb ? -entity->velocity.x * colresbfactor : 0;

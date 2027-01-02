@@ -35,8 +35,11 @@ void WorldRendererUpdate(WorldRenderer *self, World *ctx, f32 dt) {
 void WorldRendererRender(WorldRenderer *self, World *ctx) {
     if (!self || !ctx)
         return;
-    Color a = {205, 193, 193, 255}, b = {255, 243, 243, 255};
-    Color x = ColorLerp(b, BLACK, 0.3f);
+    // Color a = {205, 193, 193, 255};
+    Color a = BLACK;
+	Color b = {255, 243, 243, 255};
+    Color c = ColorLerp(b, BLACK, 0.3f);
+    Color d = ColorLerp(c, BLACK, 0.3f);
     BeginMode2D(self->camera);
     ClearBackground(a);
     Rectangle field = {0, 0, ctx->size.x, ctx->size.y};
@@ -54,8 +57,8 @@ void WorldRendererRender(WorldRenderer *self, World *ctx) {
     bgp.height /= z;
 
     DrawRectangleRec(fgp, b);
-    DrawRectangleRec(field, a);
-    DrawRectangleRec(bgp, b);
+    DrawRectangleRec(field, c);
+    DrawRectangleRec(bgp, d);
 
     Font f = GetFontDefault();
     const char *text = TextFormat("%.1f", ctx->time);
@@ -67,7 +70,7 @@ void WorldRendererRender(WorldRenderer *self, World *ctx) {
                     bgp.x + bgp.width / 2 - size.x / 2,
                     bgp.y + bgp.height / 2 - size.y / 2,
                 },
-                Vector2Zero(), 0.f, fsize, fspacing, x);
+                Vector2Zero(), 0.f, fsize, fspacing, c);
     for (i32 i = ctx->entities->size-1; i >= 0; i--) {
         Entity *e = ctx->entities->items[i];
         EntityDraw(e, ctx);
