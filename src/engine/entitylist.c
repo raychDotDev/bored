@@ -17,7 +17,7 @@ void EntityListDispose(EntityList *self) {
     for (i32 i = 0; i < self->size; i++) {
         Entity *e = self->items[i];
         if (e != nullptr)
-            EntityDestroy(e);
+            EntityDispose(e);
     }
     MemFree(self->items);
     MemFree(self);
@@ -46,6 +46,7 @@ Entity *EntityListPop(EntityList *self) {
     if (self == nullptr)
         return nullptr;
     Entity *out = self->size > 0 ? self->items[self->size--] : nullptr;
+	self->items[self->size--] = nullptr;
     return out;
 }
 
@@ -63,7 +64,7 @@ void EntityListRemove(EntityList *self, Entity *value) {
 void EntityListRemoveAt(EntityList *self, i32 index) {
     if (!self || index < 0 || index > self->size)
         return;
-    EntityDestroy(self->items[index]);
+    EntityDispose(self->items[index]);
     self->items[index] = nullptr;
     qsort(self->items, self->size, sizeof(Entity *), EntityListSort);
     self->size--;

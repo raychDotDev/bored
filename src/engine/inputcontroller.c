@@ -10,7 +10,7 @@ typedef struct InputController {
 
 InputController *__InputControllerInstance;
 
-void InputControllerCreate() {
+void InputControllerInit() {
     if (__InputControllerInstance)
         return;
     __InputControllerInstance = MemAlloc(sizeof(InputController));

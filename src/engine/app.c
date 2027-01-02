@@ -34,7 +34,7 @@ void AppSetLocale(const char *key) {
     if (key == nullptr)
         return;
     i32 c = 0;
-    const char **available = ResManGetKeys(RES_LANG, &c);
+    const char **available = ResManGetLocales(&c);
     bool found = false;
     for (i32 i = 0; i < c; i++) {
         if (TextIsEqual(available[i], key)) {
@@ -54,8 +54,8 @@ void AppInit() {
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     // SetConfigFlags(FLAG_VSYNC_HINT);
     InitWindow(INIT_WINDOW_SIZE.x, INIT_WINDOW_SIZE.y, "Game");
-	// SetTargetFPS(60);
-	SetExitKey(KEY_NULL);
+    // SetTargetFPS(60);
+    SetExitKey(KEY_NULL);
     ResManInit();
     AppSetLocale("en");
     SetWindowTitle(TextFormat(
@@ -64,7 +64,7 @@ void AppInit() {
     __AppInstance.windowPrevWidth = INIT_WINDOW_SIZE.x;
     __AppInstance.windowPrevHeight = INIT_WINDOW_SIZE.y;
     AppReloadCanvas();
-	InputControllerCreate();
+    InputControllerInit();
 }
 
 void AppDispose();
@@ -101,9 +101,7 @@ void AppDraw() {
                    Vector2Zero(), 0.f, WHITE);
     EndDrawing();
 }
-void AppUpdate() { 
-	AppStateUpdate(__AppInstance.screen, GetFrameTime()); 
-}
+void AppUpdate() { AppStateUpdate(__AppInstance.screen, GetFrameTime()); }
 void AppSetState(AppState *state) {
     AppStateUnload(__AppInstance.screen);
     if (__AppInstance.screen)
@@ -121,13 +119,11 @@ void AppRun() {
     }
     AppDispose();
 }
-void AppStop() {
-	__AppInstance.running = false;
-}
+void AppStop() { __AppInstance.running = false; }
 
 void AppDispose() {
     AppSetState(nullptr);
-	InputControllerDispose();
+    InputControllerDispose();
     ResManDispose();
     UnloadRenderTexture(__AppInstance.canvas);
     CloseWindow();

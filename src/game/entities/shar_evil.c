@@ -11,7 +11,7 @@ void _sharevil_on_collide(Entity *self, Entity *other, Vector2 normal);
 
 Entity *SharEvilNew(Vector2 pos, float rad, Vector2 *target) {
     SharEvil *self = MemAlloc(sizeof(SharEvil));
-    self->base = EntityEmpty(pos, rad);
+    self->base = EntityBase(pos, rad);
     self->base.collisionResolveType = COLRES_BOUNCE;
     self->target = target;
     self->base.gravityModifier = Vector2Zero();

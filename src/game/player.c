@@ -17,7 +17,7 @@ void PlayerUpdate(Entity *s, World *ctx, f32 dt) {
 
 	self->jumpTimer += dt;
 
-	// ---- JUMP -----
+	// ----- JUMP -----
 	bool shouldJump = false;
 	
 	if (self->jumpTimer > __PLAYER_TIME_TO_JUMP__) {
@@ -47,6 +47,9 @@ void PlayerUpdate(Entity *s, World *ctx, f32 dt) {
 	}
 	// ----------------
 
+	// ----- DASH -----
+	
+	// ----------------
 }
 
 void PlayerOnCollide(Entity *s, Entity *o, Vector2 n) {
@@ -62,7 +65,7 @@ Entity *PlayerCreate(Vector2 position) {
     Player *self = MemAlloc(sizeof(Player));
     Entity *base = (Entity *)self;
 
-    *base = EntityEmpty(position, 5.f);
+    *base = EntityBase(position, 5.f);
 
     base->on_collide = PlayerOnCollide;
     base->on_update = PlayerUpdate;

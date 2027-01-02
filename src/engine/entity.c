@@ -3,7 +3,7 @@
 #include <raylib.h>
 #include <raymath.h>
 
-Entity EntityEmpty(Vector2 pos, f32 rad) {
+Entity EntityBase(Vector2 pos, f32 rad) {
     Entity self = {};
     self.flag = 0;
     self.on_collide = nullptr;
@@ -40,7 +40,7 @@ bool EntityIsAlive(Entity *self) {
     return self->is_alive(self);
 }
 
-void EntityDestroy(Entity *self) {
+void EntityDispose(Entity *self) {
     if (!self)
         return;
     MemFree(self);

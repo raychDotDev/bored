@@ -236,6 +236,9 @@ bool ResManGetResource(const char *key, ResourceType type, void *out) {
         return false;
     }
 }
+const char** ResManGetLocales(i32 *count) {
+	return HTGetKeys(langMap, count);
+}
 const char **ResManGetKeys(ResourceType type, i32 *count) {
     switch (type) {
     case RES_SOUND: {
@@ -252,9 +255,6 @@ const char **ResManGetKeys(ResourceType type, i32 *count) {
     } break;
     case RES_SHADER: {
         return HTGetKeys(shaderMap, count);
-    } break;
-    case RES_LANG: {
-        return HTGetKeys(langMap, count);
     } break;
     default:
         return nullptr;
